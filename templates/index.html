@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume – Job Matching System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+</head>
+
+<body>
+    <div class="container">
+        <div class="main-card">
+            <div class="header">
+                <h1>AI Resume Matching System</h1>
+                <p>Find the perfect candidates with intelligent job-resume matching powered by AI</p>
+            </div>
+
+            <div class="content">
+                <form id="matchForm">
+                    <div class="form-section">
+                        <h2 class="section-title">Job Details</h2>
+
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" placeholder="e.g., Senior Software Engineer" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobSkills">Required Skills</label>
+                            <input type="text" id="jobSkills" placeholder="e.g., Python, JavaScript, React, Node.js" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDesc">Job Description</label>
+                            <textarea id="jobDesc" placeholder="Describe the job responsibilities, requirements, and qualifications..." rows="4" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2 class="section-title">Matching Mode</h2>
+
+                        <div class="form-group">
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="single" checked>
+                                <span class="radio-text">Single Resume Analysis</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="bulk">
+                                <span class="radio-text">Bulk Resume Ranking</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SINGLE RESUME -->
+                    <div id="singleSection">
+                        <div class="form-section">
+                            <h2 class="section-title">Resume Upload</h2>
+                            <div class="form-group">
+                                <label for="resumeFile">Select Resume PDF</label>
+                                <input type="file" id="resumeFile" accept=".pdf" required>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" onclick="checkMatch()">Analyze Resume</button>
+                        </div>
+                    </div>
+
+                    <!-- BULK RESUME -->
+                    <div id="bulkSection" style="display:none">
+                        <div class="form-section">
+                            <h2 class="section-title">Bulk Resume Upload</h2>
+                            <div class="form-group">
+                                <label for="bulkFiles">Select Multiple Resume PDFs</label>
+                                <input type="file" id="bulkFiles" multiple accept=".pdf" required>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" onclick="rankCandidates()">Rank All Candidates</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="results-section">
+                    <div id="results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
